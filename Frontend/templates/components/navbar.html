@@ -1,0 +1,107 @@
+
+<!-- ==============================
+     TRAVEL BUDGET PLANNER NAVBAR
+============================== -->
+
+<nav class="navbar navbar-expand-lg custom-navbar">
+
+    <div class="container">
+
+        <!-- Website Logo -->
+        <a class="navbar-brand d-flex align-items-center"
+           href="{{ url_for('home') }}">
+
+            <span class="brand-icon">
+                <i class="bi bi-globe-americas"></i>
+            </span>
+
+            <span class="brand-text">
+                TravelMate
+                <small>Budget Planner</small>
+            </span>
+
+        </a>
+
+
+        <!-- Mobile Menu Button -->
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <i class="bi bi-list"></i>
+
+        </button>
+
+
+        <!-- Navigation Links -->
+        <div class="collapse navbar-collapse"
+             id="navbarMenu">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <!-- Home -->
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{{ url_for('home') }}">
+                        Home
+                    </a>
+                </li>
+
+                <!-- Destinations -->
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="#">
+                        Destinations
+                    </a>
+                </li>
+
+                <!-- About -->
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="#">
+                        About
+                    </a>
+                </li>
+
+                <!-- Theme Toggle -->
+                <li class="nav-item mx-lg-2 my-2 my-lg-0">
+
+                    <button class="theme-toggle"
+                            id="themeToggle"
+                            onclick="toggleTheme()"
+                            type="button"
+                            aria-label="Switch to dark mode">
+
+                        <i class="bi bi-moon-stars-fill"></i>
+
+                    </button>
+
+                </li>
+
+                <!-- Login -->
+                <li class="nav-item">
+                    <a class="btn btn-login"
+                       href="#">
+                        Login
+                    </a>
+                </li>
+
+                <!-- Register -->
+                <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                    <a class="btn btn-register"
+                       href="#">
+                        Sign Up
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
