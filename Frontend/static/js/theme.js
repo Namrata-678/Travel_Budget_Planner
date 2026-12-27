@@ -1,20 +1,25 @@
 
 // =================================
-// TRAVEL BUDGET PLANNER
-// THEME MANAGEMENT
+// TRAVELMATE - THEME MANAGEMENT
 // =================================
 
 // Apply selected theme
-
 function applyTheme(theme) {
+
+    // Validate theme
+    if (theme !== "light" && theme !== "dark") {
+        theme = "dark";
+    }
 
     document.documentElement.setAttribute(
         "data-theme",
         theme
     );
 
+    // Save user preference
     localStorage.setItem("travelPlannerTheme", theme);
 
+    // Update theme toggle button
     const themeButton = document.getElementById("themeToggle");
 
     if (themeButton) {
@@ -33,18 +38,20 @@ function applyTheme(theme) {
     }
 }
 
-
 // Load saved theme
 function loadTheme() {
+
     const savedTheme = localStorage.getItem(
         "travelPlannerTheme"
     );
 
-    applyTheme(savedTheme || "light");
+    // Default theme: Dark Ocean
+    applyTheme(savedTheme || "dark");
 }
 
 // Toggle between light and dark mode
 function toggleTheme() {
+
     const currentTheme =
         document.documentElement.getAttribute("data-theme");
 

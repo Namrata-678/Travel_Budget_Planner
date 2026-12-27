@@ -3,69 +3,118 @@
    TRAVEL BUDGET PLANNER
    THEME CONFIGURATION
 ================================= */
+/* POPPINS FONT */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+/* =================================
+   TRAVELMATE - GLOBAL THEME
+================================= */
 
-/* LIGHT THEME */
+/* LIGHT MODE - FRESH OCEAN */
 :root {
     color-scheme: light;
 
-    --primary-color: #167DAD;
-    --primary-hover: #11658D;
+    --footer-text-color: #F4F7FA;
+--footer-muted-color: #B7C9D4;
+--footer-link-color: #35B5DC;
+    --primary-color: #087FA8;
+    --primary-hover: #06678A;
 
-    --secondary-color: #FF7F6A;
-    --secondary-hover: #F26550;
+    --secondary-color: #F16F78;
+    --secondary-hover: #DE5965;
 
-    --background-color: #F5FAFD;
+    --background-color: #F4F8FB;
     --surface-color: #FFFFFF;
 
-    --text-color: #183447;
-    --muted-color: #6B7F8C;
+    --text-color: #173447;
+    --muted-color: #647B89;
 
     --border-color: #DCE8EF;
 
     --navbar-bg: #FFFFFF;
-    --footer-bg: #EAF3F8;
+    --footer-bg: #092B3A;
 
-    --card-shadow: 0 4px 15px rgba(22, 72, 100, 0.08);
+    --card-shadow: 0 4px 18px rgba(9, 43, 58, 0.07);
+
+    /* Compatibility with existing CSS */
+    --bg-color: var(--background-color);
+    --link-color: var(--primary-color);
+    --text-muted: var(--muted-color);
 }
 
-/* DARK THEME */
+/* DARK MODE - DEEP OCEAN */
 [data-theme="dark"] {
     color-scheme: dark;
+    --footer-text-color: #F4F7FA;
+    --footer-muted-color: #A9BBC7;
+    --footer-link-color: #35B5DC;
+    --primary-color: #159CC4;
+    --primary-hover: #35B5DC;
 
-    --primary-color: #39A9D6;
-    --primary-hover: #58BCE5;
+    --secondary-color: #FF777D;
+    --secondary-hover: #FF9297;
 
-    --secondary-color: #FF8A78;
-    --secondary-hover: #FFA092;
+    --background-color: #071E2D;
+    --surface-color: #102F42;
 
-    --background-color: #101E29;
-    --surface-color: #1B2D3A;
+    --text-color: #F4F7FA;
+    --muted-color: #A9BBC7;
 
-    --text-color: #EAF4FA;
-    --muted-color: #A5B7C3;
+    --border-color: #294657;
 
-    --border-color: #304654;
+    --navbar-bg: #092B3A;
+    --footer-bg: #061925;
 
-    --navbar-bg: #162733;
-    --footer-bg: #162733;
+    --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.20);
 
-    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    /* Compatibility with existing CSS */
+    --bg-color: var(--background-color);
+    --link-color: var(--primary-color);
+    --text-muted: var(--muted-color);
 }
+/* =================================
+   GLOBAL STYLES
+================================= */
 
-/* GLOBAL STYLES */
 * {
     box-sizing: border-box;
 }
 
+html,
+body {
+    min-height: 100%;
+}
+
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
+    min-height: 100vh;
+
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+
+    display: flex;
+    flex-direction: column;
 
     background-color: var(--background-color);
     color: var(--text-color);
 
-    transition: background-color 0.3s ease,
-                color 0.3s ease;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+/* ALL HEADINGS */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+/* FORM ELEMENTS */
+button,
+input,
+textarea,
+select {
+    font-family: 'Poppins', sans-serif;
 }
 
 /* COMMON LINKS */
@@ -83,6 +132,7 @@ a {
 
 .btn-primary:hover {
     background-color: var(--primary-hover);
+    color: #FFFFFF;
 }
 
 .btn-coral {
@@ -93,6 +143,7 @@ a {
 
 .btn-coral:hover {
     background-color: var(--secondary-hover);
+    color: #FFFFFF;
 }
 
 /* COMMON CARD */
@@ -104,6 +155,11 @@ a {
     box-shadow: var(--card-shadow);
 }
 
+/* MAIN CONTENT */
+main {
+    flex: 1 0 auto;
+}
+
 /* =================================
    NAVBAR STYLING
 ================================= */
@@ -113,8 +169,13 @@ a {
     border-bottom: 1px solid var(--border-color);
     padding: 12px 0;
     transition: background-color 0.3s ease;
-}
 
+    /* Sticky Navbar */
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1030;
+}
 /* BRAND LOGO */
 
 .brand-icon {
@@ -558,4 +619,31 @@ main {
         text-align: center;
     }
 
+}
+/* FOOTER TEXT CONTRAST FIX */
+
+.custom-footer {
+    color: var(--footer-text-color);
+}
+
+.custom-footer h1,
+.custom-footer h2,
+.custom-footer h3,
+.custom-footer h4,
+.custom-footer h5,
+.custom-footer h6 {
+    color: var(--footer-text-color);
+}
+
+.custom-footer p,
+.custom-footer li {
+    color: var(--footer-muted-color);
+}
+
+.custom-footer a {
+    color: var(--footer-link-color);
+}
+
+.custom-footer a:hover {
+    color: var(--secondary-color);
 }

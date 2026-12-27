@@ -1,0 +1,104 @@
+
+{% extends "base.html" %}
+
+{% block title %}TravelMate | Travel Budget Planner{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Homepage Hero Section -->
+<section class="hero-section">
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-container">
+        <div class="hero-content">
+
+            <span class="hero-label">
+                YOUR JOURNEY, YOUR BUDGET
+            </span>
+
+            <h1>
+                Welcome to <span>TravelMate</span>
+            </h1>
+
+            <h2>
+                Explore More. <span>Spend Smarter.</span>
+            </h2>
+
+            <p>
+                Plan your trips, manage your travel expenses
+                and discover amazing destinations without
+                exceeding your budget.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#start-planning" class="btn-primary-custom">
+                    Plan Your Trip
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+                <a href="#destinations" class="btn-outline-custom">
+                    Explore Destinations
+                    <i class="bi bi-compass"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="hero-bottom">
+        <i class="bi bi-chevron-double-down"></i>
+        <span>Start exploring</span>
+    </div>
+
+</section>
+
+
+<!-- Start Planning Section -->
+<section class="home-info-section" id="start-planning">
+
+    <div class="container text-center">
+
+        <span class="section-label">PLAN SMARTER</span>
+
+        <h2>Make Every Trip Count</h2>
+
+        <p>
+            Set your travel budget, choose your destination
+            and let TravelMate help you plan a memorable journey.
+        </p>
+
+        <a href="#destinations" class="info-link">
+            Discover how it works
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Destinations Section -->
+<section class="home-destination-section" id="destinations">
+
+    <div class="container text-center">
+
+        <span class="section-label">EXPLORE THE WORLD</span>
+
+        <h2>Your Next Adventure Awaits</h2>
+
+        <p>
+            Discover beautiful destinations and find places
+            that match your travel budget.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}
